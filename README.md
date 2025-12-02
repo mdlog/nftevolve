@@ -12,9 +12,9 @@
 
 ## ✨ Overview
 
-EvoNFT adalah platform NFT yang berjalan di **Massa Network** dengan fitur evolusi, staking, dan marketplace. Frontend di-host secara desentralisasi menggunakan **Massa DeWeb**.
+EvoNFT is an NFT platform running on **Massa Network** with evolution, staking, and marketplace features. The frontend is hosted decentrally using **Massa DeWeb**.
 
-## � *Network Info
+## 🌐 Network Info
 
 | Property | Value |
 |----------|-------|
@@ -25,26 +25,27 @@ EvoNFT adalah platform NFT yang berjalan di **Massa Network** dengan fitur evolu
 | **Explorer** | https://buildnet.massexplo.io |
 | **Faucet** | https://buildnet.massa.net |
 
-## ✅ Fitur yang Berfungsi (On-Chain)
+## ✅ Working Features (On-Chain)
 
-| Fitur | Status | Deskripsi |
-|-------|--------|-----------|
-| 🎨 **Mint NFT** | ✅ | Buat NFT baru dengan metadata di IPFS |
-| 📊 **Staking** | ✅ | Stake NFT untuk earn XP & MAS rewards |
-| 🎁 **Claim Rewards** | ✅ | Klaim XP dan MAS dari staking |
-| 📤 **Unstake** | ✅ | Tarik NFT dari staking pool |
-| 💰 **List for Sale** | ✅ | Jual NFT di marketplace |
-| 🛒 **Buy NFT** | ✅ | Beli NFT dari marketplace |
-| ❌ **Cancel Listing** | ✅ | Batalkan penjualan NFT |
-| 🔍 **Explore NFTs** | ✅ | Lihat semua NFT yang sudah di-mint |
-| � **My iCollection** | ✅ | Lihat NFT yang dimiliki |
+| Feature | Status | Description |
+|---------|--------|-------------|
+| 🎨 **Mint NFT** | ✅ | Create new NFT with IPFS metadata |
+| 📊 **Staking** | ✅ | Stake NFT to earn XP & MAS rewards |
+| 🎁 **Claim Rewards** | ✅ | Claim XP and MAS from staking |
+| 📤 **Unstake** | ✅ | Withdraw NFT from staking pool |
+| 💰 **List for Sale** | ✅ | Sell NFT on marketplace |
+| 🛒 **Buy NFT** | ✅ | Buy NFT from marketplace |
+| ❌ **Cancel Listing** | ✅ | Cancel NFT sale |
+| 🔍 **Explore NFTs** | ✅ | View all minted NFTs |
+| 👛 **My Collection** | ✅ | View owned NFTs |
+| 🍖 **Feed** | ✅ | Feed NFT to gain XP |
+| � **Ttrain** | ✅ | Train NFT to boost stats |
 
-## 🚧 Fitur Coming Soon
+## 🚧 Coming Soon
 
-| Fitur | Status |
-|-------|--------|
-| 🧬 Breeding | ✅ Contract deployed |
-| 🍖 Feed/Train | Perlu migrasi frontend |
+| Feature | Status |
+|---------|--------|
+| 🧬 Breeding | Contract deployed, frontend in progress |
 | 👤 Profile | Placeholder |
 
 ## 🔗 Smart Contracts (Massa Buildnet)
@@ -63,20 +64,20 @@ EvoNFT adalah platform NFT yang berjalan di **Massa Network** dengan fitur evolu
 | **Bearby Wallet** | ✅ Fully supported |
 | **MetaMask** | ⚠️ Fallback (limited) |
 
-> 💡 **Recommended**: Install [Bearby Wallet](https://bearby.io) untuk pengalaman terbaik di Massa Network.
+> 💡 **Recommended**: Install [Bearby Wallet](https://bearby.io) for the best experience on Massa Network.
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 - Node.js 18+
 - Bearby Wallet
-- Test MAS dari [Buildnet Faucet](https://buildnet.massa.net)
+- Test MAS from [Buildnet Faucet](https://buildnet.massa.net)
 
 ### Development
 ```bash
 # Clone repository
-git clone <repo-url>
-cd evonft-app
+git clone https://github.com/mdlog/nftevolve.git
+cd nftevolve/evonft-app
 
 # Install dependencies
 npm install
@@ -87,9 +88,9 @@ npm run dev
 
 Visit `http://localhost:3021`
 
-### Build untuk DeWeb
+### Build for DeWeb
 ```bash
-# Build untuk Massa DeWeb
+# Build for Massa DeWeb
 npm run build:deweb
 
 # Preview locally
@@ -106,20 +107,20 @@ npm run preview:deweb
 │   │   ├── context/         # MassaWeb3Context
 │   │   ├── config/          # massa.js config
 │   │   └── components/      # UI components
-│   ├── dist-deweb/          # Build output untuk DeWeb
-│   └── vite.config.deweb.js # Config untuk DeWeb build
+│   ├── dist-deweb/          # Build output for DeWeb
+│   └── vite.config.deweb.js # Config for DeWeb build
 ├── evonft-contracts/        # Smart contracts
-│   └── massa-sc/            # AssemblyScript contracts untuk Massa
-├── evonft-ai-engine/        # AI backend untuk metadata generation
-└── docs/                    # Dokumentasi
+│   └── massa-sc/            # AssemblyScript contracts for Massa
+├── evonft-ai-engine/        # AI backend for metadata generation
+└── docs/                    # Documentation
     ├── DEWEB_DEPLOYMENT_GUIDE.md
     ├── MASSA_MIGRATION_GUIDE.md
     └── MASSA_DEVELOPER_GUIDE.md
 ```
 
-## 🌐 Deploy ke DeWeb
+## 🌐 Deploy to DeWeb
 
-Frontend dapat di-host secara desentralisasi di Massa DeWeb:
+Frontend can be hosted decentrally on Massa DeWeb:
 
 ```bash
 cd evonft-app
@@ -127,26 +128,26 @@ cd evonft-app
 # 1. Build
 npm run build:deweb
 
-# 2. Upload ke DeWeb
+# 2. Upload to DeWeb
 npx @massalabs/deweb-cli upload ./dist-deweb \
   --node_url https://buildnet.massa.net/api/v2
 ```
 
-Lihat [DEWEB_DEPLOYMENT_GUIDE.md](./DEWEB_DEPLOYMENT_GUIDE.md) untuk panduan lengkap.
+See [DEWEB_DEPLOYMENT_GUIDE.md](./DEWEB_DEPLOYMENT_GUIDE.md) for complete guide.
 
 ## 💎 Staking System
 
 ### Rewards
-- **Base**: 50 XP + 0.01 MAS per hari
+- **Base**: 50 XP + 0.01 MAS per day
 
 ### Tier Bonuses
 
 | Tier | Duration | Bonus |
 |------|----------|-------|
-| 🥉 Bronze | 0-7 hari | 0% |
-| 🥈 Silver | 8-30 hari | +20% |
-| 🥇 Gold | 31-89 hari | +50% |
-| 💎 Diamond | 90+ hari | +100% |
+| � Bironze | 0-7 days | 0% |
+| � Sildver | 8-30 days | +20% |
+| 🥇 Gold | 31-89 days | +50% |
+| 💎 Diamond | 90+ days | +100% |
 
 ## 🛒 Marketplace
 
@@ -159,6 +160,8 @@ Lihat [DEWEB_DEPLOYMENT_GUIDE.md](./DEWEB_DEPLOYMENT_GUIDE.md) untuk panduan len
 | Action | Cost |
 |--------|------|
 | Mint NFT | 0.1 MAS |
+| Feed | 0.01 MAS |
+| Train | 0.02 MAS |
 | Stake | Free |
 | List for Sale | Free |
 | Buy NFT | Price + 2.5% fee |
