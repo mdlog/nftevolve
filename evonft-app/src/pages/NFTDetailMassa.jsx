@@ -59,15 +59,12 @@ export default function NFTDetailMassa() {
             setError(null);
             const tokenId = parseInt(id);
 
-            // Serialize tokenId as bytes
-            const tokenIdBytes = Array.from(u64ToBytes(tokenId));
-
-            // Get owner
+            // Get owner - use typed parameter like MarketplaceMassa
             const ownerResult = await web3.contract.readSmartContract({
                 maxGas: 100000000,
                 targetAddress: MASSA_CONTRACTS.NFT_CONTRACT,
                 targetFunction: 'ownerOf',
-                parameter: tokenIdBytes
+                parameter: [{ type: web3.contract.types.U64, value: tokenId }]
             });
 
             let owner = '';
@@ -81,7 +78,7 @@ export default function NFTDetailMassa() {
                 maxGas: 100000000,
                 targetAddress: MASSA_CONTRACTS.NFT_CONTRACT,
                 targetFunction: 'tokenURI',
-                parameter: tokenIdBytes
+                parameter: [{ type: web3.contract.types.U64, value: tokenId }]
             });
 
             let metadata = { name: `EvoNFT #${tokenId}`, level: 1, rarity: 'common', attributes: [] };
@@ -111,7 +108,7 @@ export default function NFTDetailMassa() {
                         maxGas: 100000000,
                         targetAddress: MASSA_CONTRACTS.NFT_CONTRACT,
                         targetFunction: 'tokenXP',
-                        parameter: tokenIdBytes
+                        parameter: [{ type: web3.contract.types.U64, value: tokenId }]
                     });
                     console.log('XP result:', JSON.stringify(xpResult));
 
@@ -135,7 +132,7 @@ export default function NFTDetailMassa() {
                     maxGas: 100000000,
                     targetAddress: MASSA_CONTRACTS.NFT_CONTRACT,
                     targetFunction: 'getStats',
-                    parameter: Array.from(u64ToBytes(tokenId))
+                    parameter: [{ type: web3.contract.types.U64, value: tokenId }]
                 });
 
                 const statsBytes = statsResult?.[0]?.result?.[0]?.result?.Ok;
@@ -191,12 +188,18 @@ export default function NFTDetailMassa() {
             }
             setListingInfo(listing);
 
+            // Compare addresses (case-insensitive and trim whitespace)
+            const isOwner = owner && account &&
+                owner.trim().toLowerCase() === account.trim().toLowerCase();
+
+            console.log('Owner check:', { owner, account, isOwner });
+
             setNft({
                 id: tokenId,
                 owner,
                 uri,
                 xp,
-                isOwner: owner === account,
+                isOwner,
                 contractStats, // Stats from contract (updated by train)
                 ...metadata
             });

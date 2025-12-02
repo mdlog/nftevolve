@@ -26,7 +26,7 @@ export default defineConfig({
         // Entry point khusus DeWeb dengan HashRouter
         rollupOptions: {
             input: {
-                main: resolve(__dirname, 'index-deweb.html')
+                index: resolve(__dirname, 'index-deweb.html')
             },
             output: {
                 manualChunks: {

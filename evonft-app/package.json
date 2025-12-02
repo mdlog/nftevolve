@@ -9,7 +9,7 @@
         "dev:massa": "VITE_USE_MASSA=true vite --config vite.config.massa.js",
         "build": "vite build",
         "build:massa": "VITE_USE_MASSA=true vite build",
-        "build:deweb": "vite build --config vite.config.deweb.js",
+        "build:deweb": "vite build --config vite.config.deweb.js && mv dist-deweb/index-deweb.html dist-deweb/index.html",
         "preview": "vite preview",
         "preview:massa": "VITE_USE_MASSA=true vite preview",
         "preview:deweb": "vite preview --config vite.config.deweb.js",

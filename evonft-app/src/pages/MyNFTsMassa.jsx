@@ -79,7 +79,11 @@ export default function MyNFTsMassa() {
                         const ownerAddress = new TextDecoder().decode(new Uint8Array(okBytes));
                         console.log(`Token ${tokenId} owner address:`, ownerAddress, 'my account:', account);
 
-                        if (ownerAddress === account) {
+                        // Compare addresses (case-insensitive)
+                        const isOwner = ownerAddress && account &&
+                            ownerAddress.trim().toLowerCase() === account.trim().toLowerCase();
+
+                        if (isOwner) {
                             // Get token URI
                             const uriResult = await web3.contract.readSmartContract({
                                 maxGas: 100000000,
