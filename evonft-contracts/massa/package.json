@@ -1,0 +1,22 @@
+{
+    "name": "evonft-massa-contracts",
+    "version": "1.0.0",
+    "description": "EvoNFT Smart Contracts for Massa Network",
+    "main": "build/main.wasm",
+    "scripts": {
+        "build": "npm run build:nft && npm run build:staking && npm run build:marketplace",
+        "build:nft": "asc assembly/EvolvableNFT.ts -o build/EvolvableNFT.wasm --target release --exportRuntime --use abort=",
+        "build:staking": "asc assembly/StakingPool.ts -o build/StakingPool.wasm --target release --exportRuntime --use abort=",
+        "build:marketplace": "asc assembly/Marketplace.ts -o build/Marketplace.wasm --target release --exportRuntime --use abort=",
+        "build:debug": "asc assembly/index.ts --target debug --exportRuntime",
+        "test": "asp --verbose",
+        "deploy": "node scripts/deploy.js"
+    },
+    "dependencies": {
+        "@massalabs/massa-as-sdk": "^3.0.2",
+        "@massalabs/as-types": "^2.1.0"
+    },
+    "devDependencies": {
+        "assemblyscript": "^0.27.0"
+    }
+}

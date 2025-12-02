@@ -43,7 +43,7 @@ export default function Footer() {
                             <span className="text-xl font-bold text-gradient">EvoNFT</span>
                         </div>
                         <p className="text-slate-400 text-sm leading-relaxed">
-                            Evolving Digital Companions on Polygon. NFTs that grow, learn, and evolve with you.
+                            Evolving Digital Companions on Massa. NFTs that grow, learn, and evolve with you.
                         </p>
                         <div className="flex gap-3">
                             {links.community.map((social, i) => (
@@ -133,12 +133,12 @@ export default function Footer() {
                     </div>
                 </div>
 
-                {/* Polygon Badge */}
+                {/* Massa Badge */}
                 <div className="mt-6 flex justify-center">
                     <div className="glass px-4 py-2 rounded-full border border-slate-700/50 flex items-center gap-2">
                         <span className="text-sm text-slate-400">Built on</span>
-                        <span className="font-semibold text-gradient">Polygon</span>
-                        <span className="text-lg">⬡</span>
+                        <span className="font-semibold text-gradient">Massa</span>
+                        <span className="text-lg">🌐</span>
                     </div>
                 </div>
             </div>

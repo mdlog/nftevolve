@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@massalabs/massa-sc-deployer": "^2.2.0",
+    "@massalabs/massa-web3": "^4.0.0"
+  }
+}

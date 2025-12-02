@@ -28,6 +28,21 @@ module.exports = {
             url: process.env.POLYGON_RPC_URL || "https://polygon-rpc.com",
             accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
             chainId: 137
+        },
+        // ============ MASSA NETWORKS ============
+        massaBuildnet: {
+            url: process.env.MASSA_BUILDNET_RPC || "https://buildnet.massa.net/api/v2",
+            accounts: process.env.MASSA_PRIVATE_KEY ? [process.env.MASSA_PRIVATE_KEY] :
+                process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+            chainId: 77658366,
+            timeout: 120000
+        },
+        massaMainnet: {
+            url: process.env.MASSA_MAINNET_RPC || "https://mainnet.massa.net/api/v2",
+            accounts: process.env.MASSA_PRIVATE_KEY ? [process.env.MASSA_PRIVATE_KEY] :
+                process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+            chainId: 77658377,
+            timeout: 120000
         }
     },
     etherscan: {

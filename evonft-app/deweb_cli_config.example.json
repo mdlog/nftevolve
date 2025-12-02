@@ -1,0 +1,15 @@
+{
+    "node_url": "https://buildnet.massa.net/api/v2",
+    "chunk_size": 64000,
+    "wallet_path": "wallet.yaml",
+    "wallet_password": "YOUR_WALLET_PASSWORD",
+    "metadatas": {
+        "TITLE": "EvoNFT - AI NFT Evolution",
+        "DESCRIPTION": "Mint, evolve, and trade AI-generated NFT creatures on Massa blockchain. Features AI-powered evolution, staking, breeding, and marketplace.",
+        "KEYWORD1": "NFT",
+        "KEYWORD2": "AI",
+        "KEYWORD3": "Massa",
+        "KEYWORD4": "Evolution",
+        "KEYWORD5": "Gaming"
+    }
+}

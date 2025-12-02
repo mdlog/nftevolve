@@ -11,6 +11,11 @@
 secrets/
 private/
 
+# Massa DeWeb CLI Config (contains wallet credentials)
+deweb_cli_config.json
+wallet.yaml
+*.yaml.bak
+
 # Node modules
 node_modules/
 npm-debug.log*
